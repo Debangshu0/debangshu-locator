@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Blanc</title>
+      <link rel="stylesheet" href="static\style.css">
+      <script src="static\script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"> <!-- Font CLASSY #librebaskerville-->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet"><!-- Font AVERAGE #cinzel-->
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&display=swap" rel="stylesheet"> <!-- Font OLD MONEY #EB Garamond-->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"><!-- Font OLD MONEY #Cormorant Garamond-->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"><!--for numbers -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><!---For "DETERMINANT"-->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 4vh;margin-left: 30vh;margin-top: 13vh;">Select your inputs as you please&nbsp;:</h2>
+  <form method="POST" style="font-family: 'Rajdhani',sans-serif;font-weight: bold;margin-left: 75vh;margin-top: 6vh;">
+    <label class="round-check">
+      <input type="checkbox" name="inputs" value="rate"  checked disabled>&nbsp;Rating out of 5 </label><br>
+      <input type="hidden" name="inputs" value="rate">
+    <label class="round-check">
+      <input type="checkbox" name="inputs" value="review">&nbsp;Review </label><br>
+    <label class="round-check">
+      <input type="checkbox" name="inputs" value="worth">&nbsp;Worth/Visited</label><br>
+    <label class="round-check">
+      <input type="checkbox" name="inputs" value="photo">&nbsp;Images</label><br>
+    <label class="round-check">
+      <input type="checkbox" name="inputs" value="location">&nbsp;Location</label><br>
+    <button type="submit" class="green-button" style="margin-top: 7vh;margin-left: 23vh;">Go&nbsp;!</button>
+  </form>
+  {% if permit==1 %}
+     <div id="popup" class="popup"> <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 3vh;margin-left: 3.5vh;margin-top: 6.5vh;">Please select atleast 2 options</h2></div>
+  {% else %}
+  <form id="reviewForm" method="POST"> 
+    {% for i in choice %}
+      {% if i=="rate" %}
+        <div class="glow-box" style="  font-family: 'Source Code Pro', 'Fira Code', 'Consolas', monospace;">
+          <div class="row">
+           <h2 class="box" style="font-size: 2.5vh;margin-left: 4.3vh;margin-top: 6.5vh;">Full Name of Pandel&nbsp;:</h2>
+           <label class="trans-label box">
+              <input class="transparent-input" type="text" placeholder="Mind spellings..." required oninvalid="this.setCustomValidity('Over here my nigga!')" oninput="this.setCustomValidity('')">
+           </label>
+          </div>
+          <div class="row">
+           <h2 class="box" style="font-size: 2.5vh;margin-left: 4.5vh;margin-top: 6vh;text-decoration: double;">Kolkata region&nbsp;:</h2>
+            <div style="display: flex;gap: 7vh;" class="region_4">
+              <label class="cyanish-checkbox">
+                <input type="radio" name="choice_worth" value="yes">
+                <span class="checkmark"></span>
+                <span class="label-text">North</span>
+              </label>
+              <label class="cyanish-checkbox">
+                <input type="radio" name="choice_worth" value="no" >
+                <span class="checkmark"></span>
+                <span class="label-text">South</span>
+              </label>
+              <label class="cyanish-checkbox">
+                <input type="radio" name="choice_worth" value="no" >
+                <span class="checkmark"></span>
+                <span class="label-text">Central</span>
+              </label>
+              <label class="cyanish-checkbox">
+                <input type="radio" name="choice_worth" value="no" >
+                <span class="checkmark"></span>
+                <span class="label-text">Greater</span>
+              </label>
+            </div>
+          </div>
+          <div class="row">
+          <h2  class="box" style="font-size: 2.6vh;margin-left:5.5vh;margin-top: 6.5vh;">Rate out of 5&nbsp;:</h2>
+          <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+          </div>
+          </div>
+      {% elif i=="review" %}
+          <div class="row" style="position: relative;">
+            <h2 class="box" style="font-size: 2.5vh;margin-top: 6.5vh;margin-left: 4.25vh;">Give&nbsp;your&nbsp;review&nbsp;:</h2>
+            <!-- wrapper keeps hover area stable -->
+            <div class="input-wrapper box" style="position: relative; height: 3.5vh; width: 40ch;">
+              <textarea class="transparent-input0" placeholder="Descibe your heart out..." required oninvalid="this.setCustomValidity('Forgot? Your essay goes here bro, do not miss!!')" oninput="this.setCustomValidity('')"></textarea>
+            </div>
+          </div>
+      {% elif i=="worth" %}
+          <div class="row">
+           <h2 class="box" style="font-size: 2.5vh;margin-left: 4.5vh;margin-top: 6vh;">Worth visiting?&nbsp;:</h2>
+            <div style="display: flex;gap: 7vh;" class="yes_no">
+              <label class="cyanish-checkbox">
+                <input type="radio" name="choice_worth" value="yes" >
+                <span class="checkmark"></span>
+                <span class="label-text">YES</span>
+              </label>
+              <label class="cyanish-checkbox">
+                <input type="radio" name="choice_worth" value="no">
+                <span class="checkmark"></span>
+                <span class="label-text">NO</span>
+              </label>
+            </div>
+          </div>
+          <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 2.5vh;margin-left: 8vh;color: azure;opacity: 0.3;margin-top: -2.4vh;">Stating worth automatically sets 'visited'</h2>
+      {% elif i=="photo" %}
+          <div class="row" style="display: flex;gap: 7vh;">
+          <h2 style="font-size: 2.5vh;margin-left: 9.5vh;margin-top: 6.5vh;">Upload images&nbsp;:</h2>
+            <label for="imgInput" class="img-upload-btn">Upload Image</label>
+            <input type="file" id="imgInput" accept="image/*">
+            <img id="imgPreview" style="max-width: 15vh; max-height: 15vh; display: none; margin-left: 2vh;" />
+          </div>
+      {% elif i=="location" %}
+          <div class="row" style="display: flex; gap: 8vh;">
+            <h2 style="font-size: 2.5vh; margin-left: 6.5vh; margin-top: 6.5vh;">Enter Location&nbsp;:</h2>
+            <button type="button" class="img-upload-btn" onclick="getLocation()">Get Location</button>
+            <input type="text" id="locationInput" class="transparent-input locked-input" style="width: 28vh;"  placeholder="Your location will appear here..." required oninvalid="this.setCustomValidity('Aint gettin no where before giving coordinate details!')" oninput="this.setCustomValidity('')">
+          </div>
+          <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 2.5vh;margin-left: 29vh;color: azure;opacity: 0.3;margin-top: 0.4vh;">NOTE:&nbsp;Takes your current location;&nbsp;Please stay on site while uploading!</h2>
+        </div>
+      {% else %}
+          <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 5vh;margin-left: 3.5vh;margin-top: 6.5vh;">Some Error Occured !!</h2>
+      {% endif %}
+    {% endfor %}
+    {% if render_submit=="okay" %}
+      <button type="submit" class="neon-submit" style="margin-top: 10vh;">Submit Review</button>
+    {% endif %}
+  {% endif %}
+  </form>
+  <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 5vh;position: absolute;top:50cm">Some Error Occured !!</h2>
+    </body>
+</html>

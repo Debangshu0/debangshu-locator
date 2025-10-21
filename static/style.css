@@ -1,0 +1,600 @@
+body {
+  height: 100vh;
+  margin: 0;
+  background-color: #000; /* pure black */
+  background-image: radial-gradient(ellipse, rgba(0, 106, 255, 0.2) 22%, rgba(0,0,0,1) 70%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: white;
+  font-family: Arial, sans-serif;
+  background-attachment: fixed; /* keeps the glow fixed */
+}
+.note-box {
+  background: linear-gradient(145deg, rgba(28,230,245,0.7), rgba(123,0,255,0.7)); /* box transparency */
+  color: rgba(255,248,231,0.85); /* text transparency only */
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3vh;
+  font-weight: bold;
+  padding: 2vh 3vh;
+  border-radius: 14.5px;
+  width: 55%;
+  margin: 3vh auto;
+  text-align: center;
+  
+
+  /* 3D glowing effect */
+  box-shadow: 
+    0 8px 20px rgba(0,0,0,0.6),
+    0 0 20px rgba(255, 102, 0, 0.7),
+    inset 0 -3px 8px rgba(255,255,255,0.2);
+
+  transform: perspective(600px) translateZ(6px);
+  margin-top: -7vh;        /* shift box up */
+  /* optional smooth shift: transform: translateY(-5vh); */
+}
+
+#popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 55vw;
+  max-width: 80vw;
+  padding: 5vh 4vw;
+  border-radius: 6vh;
+  color: black;
+  font-size: 3.5vh;
+  font-weight: 900;
+  line-height: 2;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  z-index: 1000;
+  background: linear-gradient(270deg, #c8324b, #9729af, #6f24c0);
+  background-size: 800% 800%;
+  animation: gradientBG 8s ease infinite;
+}
+
+
+/* Animated gradient border */
+#popup::before {
+  content: "";
+  position: absolute;
+  top: -2vh;
+  left: -2vw;
+  right: -2vw;
+  bottom: -2vh;
+  border-radius: 8vh; /* slightly larger than box */
+  background: linear-gradient(270deg, #a0f0ff, #cda0ff, #80c0ff);
+  background-size: 800% 800%;
+  z-index: -1;
+  animation: borderGradient 10s ease infinite;
+}
+
+#popup.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#popup.hide {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* Background gradient animation */
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* Border gradient animation */
+@keyframes borderGradient {
+  0% {background-position:100% 50%;}
+  50% {background-position:0% 50%;}
+  100% {background-position:100% 50%;}
+}
+.zone-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+  margin-top: 6vh;
+}
+
+.zone-btn {
+  background: linear-gradient(145deg, rgba(128,192,255,0.8), rgba(205,160,255,0.8));
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.2vh;
+  font-weight: bold;
+  padding: 1.8vh 3vw;
+  border: none;
+  border-radius: 1.5vh;
+  cursor: pointer;
+  box-shadow: 0 0.8vh 1.5vh rgba(0,0,0,0.4), inset 0 -0.3vh 0.6vh rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+}
+
+.zone-btn:hover {
+  transform: translateY(-0.5vh);
+  box-shadow: 0 1.2vh 2vh rgba(0,0,0,0.5), inset 0 -0.3vh 0.6vh rgba(255,255,255,0.25);
+}
+
+.zone-btn.active {
+  background: linear-gradient(145deg, #1ce6f5, #7b00ff);
+  box-shadow: 0 0 1.5vh #7b00ff, 0 0 2vh #1ce6f5;
+}
+#pdf-container {
+  width: 100%;
+  height: 600px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: block; /* remove flex centering */
+}
+
+#pdf-render {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.pdf-frame {
+  width: 100%;
+  height: 90vh;
+  border: none; /* no borders or scrollbars */
+  outline: none;
+}
+.rainbow-text {
+  background: linear-gradient(
+    to right,
+    red,
+    orange,
+    yellow,
+    green,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-flow 6s linear infinite;
+}
+
+@keyframes rainbow-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+/* CSS */
+.rainbow-wrap {
+  display: inline-block;
+  border-radius: 10px;       /* outer radius */
+  position: relative;
+  padding: 0;                /* no inner padding here */
+}
+
+/* animated rainbow ring on the wrapper using a masked pseudo-element */
+.rainbow-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;                  /* fill the wrapper */
+  padding: 2px;              /* thickness of the border (you can change) */
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    #ff004f, #ff7a00, #ffd500, #00c853, #00b0ff, #6200ea, #ff004f
+  );
+  background-size: 300% 100%;
+  animation: rainbow-move 5s linear infinite;
+  z-index: 0;
+  pointer-events: none;      /* allow clicks to pass through to input */
+
+  /* punch a hole in the middle so only the ring remains (Chromium-based) */
+  -webkit-mask:
+    linear-gradient(#fff, #fff) content-box,      /* the inner hole */
+    linear-gradient(#fff, #fff);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;   /* non-webkit fallback token (may be ignored) */
+}
+
+/* the actual input sits above the ring */
+.rainbow-input {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width:285px;              /* change as needed */
+  padding: 10px 14px;
+  border-radius: 11px;        /* a little smaller than wrapper radius */
+  border: none;
+  background: transparent;   /* IMPORTANT: show page background */
+  color: white;              /* text color */
+  outline: none;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* placeholder color */
+.rainbow-input::placeholder {
+  color: rgba(255,255,255,0.85);
+}
+
+/* animation keyframes */
+@keyframes rainbow-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* FALLBACK: for browsers that don't support -webkit-mask-composite,
+   use border-image (static gradient border, not animated). */
+.rainbow-input.fallback-border {
+  border: 3px solid transparent;
+  border-image: linear-gradient(90deg,
+    #ff004f, #ff7a00, #ffd500, #00c853, #00b0ff, #6200ea, #ff004f) 1;
+}
+.add-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  margin-top: 3vh;
+}
+
+.add-btn img {
+  width: 9vh;   /* scale as needed */
+  height: 10vh;
+  mix-blend-mode: normal;
+  border-radius: 255px;
+}
+
+.add-btn img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(74, 144, 226, 0.8);
+}
+.round-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 3vh;                  /* bigger */
+  height: 3vh;                 /* bigger */
+  border: 2px solid #1fa542;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #1fa542; /* stronger glow */
+  vertical-align: middle;
+  margin-right: 1vh;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Show tick when checked */
+.round-check input:checked::after {
+  content: "✔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2vh;             /* bigger tick */
+  color: #fff;
+}
+
+form label {
+  font-size: 2.5vh;           /* slightly bigger text */
+  display: flex;
+  align-items: center;
+  margin-bottom: 1vh;
+}
+.green-button {
+  background-color: rgba(31, 165, 66, 0.3); /* translucent green */
+  border: 4px solid #1fa542;               /* solid green border */
+  color: white;                           /* green text */
+  padding: 0.7vh 1.5vh;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3.2vh;
+  font-weight: bold;
+  padding: 2.2vh 4.2vh;   /* vertical | horizontal padding */
+  border-radius: 3.2vh;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect */
+.green-button:hover {
+  background-color: rgba(31, 165, 66, 0.5); /* slightly darker on hover */
+  box-shadow: 0 0 8px rgba(31, 165, 66, 0.6); /* subtle glow */
+}
+.glow-box {
+  background-color: #000;
+  border-radius: 2.5vh;
+  padding: 4vh 5vh;
+  width: 50%;
+  margin: 5vh auto;
+  color: white;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3vh;
+  box-shadow:
+    0 0 25px rgba(0, 136, 255, 0.8),
+    0 0 50px rgba(0, 136, 255, 0.4),
+    inset 0 0 15px rgba(0, 136, 255, 0.3);
+  animation: bluePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes bluePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 25px rgba(0, 136, 255, 0.8),
+      0 0 50px rgba(0, 136, 255, 0.4),
+      inset 0 0 15px rgba(0, 136, 255, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(0, 136, 255, 1),
+      0 0 80px rgba(0, 136, 255, 0.7),
+      inset 0 0 20px rgba(0, 136, 255, 0.5);
+  }
+}
+.row {
+    display: flex;
+  align-items: baseline; /* aligns text baselines */
+  gap: 2vh; /* add space between them */
+}
+
+.box {
+  background: transparent;
+  color: white;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 10px;
+}
+.row .box {
+  margin: 0; /* remove top margin */
+}
+/* transparent text input with pulsing bluish glow */
+.transparent-input {
+  background: rgba(0,0,0,0);            /* fully transparent */
+  color: #eaf6ff;
+  border: 2px solid rgba(0,136,255,0.55);
+  border-radius: 1vh;
+  padding: 1.2vh 1.6vh;
+  font-size: 2.2vh;
+  outline: none;
+  width: 40ch;                          /* adjust width as needed */
+  font-family: 'Rajdhani', sans-serif;
+  box-shadow: 0 0 8px rgba(0,136,255,0.25);
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+  background-clip: padding-box;
+}
+
+/* subtle pulsing outer glow */
+@keyframes bluePulse {
+  0% {
+    box-shadow: 0 0 6px rgba(0,136,255,0.18), 0 0 18px rgba(0,136,255,0.12);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(0,136,255,0.35), 0 0 36px rgba(0,136,255,0.22);
+  }
+  100% {
+    box-shadow: 0 0 6px rgba(0,136,255,0.18), 0 0 18px rgba(0,136,255,0.12);
+  }
+}
+
+/* start idle pulsing */
+.transparent-input {
+  animation: bluePulse 3s ease-in-out infinite;
+}
+
+/* stronger glow and slight lift on focus */
+.transparent-input:focus {
+  animation: none; /* stop idle pulse to show focused state */
+  box-shadow: 0 6px 30px rgba(0,136,255,0.45), 0 0 10px rgba(0,136,255,0.35);
+  transform: translateY(-0.2vh);
+}
+
+/* placeholder color */
+.transparent-input::placeholder {
+  color: rgba(234,246,255,0.65);
+}
+
+/* optional label styling if you want text above input */
+.trans-label {
+  display: inline-block;
+  margin: 1vh 0;
+  font-family: 'Rajdhani', sans-serif;
+  color: #cfeeff;
+  font-size: 1.6vh;
+}
+.star-rating {
+  direction: rtl; /* right-to-left for easy hover selection */
+  font-size: 4vh;
+  display: inline-flex;
+  gap: 0.5vh;
+}
+
+.star-rating input {
+  display: none; /* hide radio buttons */
+}
+
+.star-rating label {
+  font-size: inherit;
+  cursor: pointer;
+  color: rgba(255,255,255,0.4); /* unselected star */
+  transition: color 0.25s, text-shadow 0.25s;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #1ce6f5; /* selected star color */
+  text-shadow: 0 0 8px #1ce6f5;
+}
+/* wrapper keeps default space for hover */
+.input-wrapper {
+  overflow: visible; /* allow textarea to grow outside */
+}
+
+/* textarea inside overlay */
+.transparent-input0 {
+  margin-left: 8vh;
+  margin-top: 3.5vh;
+  position: absolute;
+  top: 0; left: 0;
+  width: 70%;
+  min-height: 3vh;
+  max-height: 50vh;
+  background: rgba(0,0,0,0.45);
+  color: #eaf6ff;
+  border: 2px solid rgba(0,136,255,0.55);
+  border-radius: 1vh;
+  padding: 1.2vh 1.6vh;
+  font-size: 2.5vh;
+  outline: none;
+  resize: none;
+  box-shadow: 0 0 12px rgba(0,136,255,0.5);
+  transition: height 0.35s ease, background 0.35s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  font-family: 'Rajdhani', sans-serif;
+  z-index: 1000;
+  overflow: hidden; /* prevent scroll */
+}
+.cyanish-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.5vh;
+  color: #eaf6ff;
+  
+}
+
+/* hide default box */
+.cyanish-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* custom box */
+.cyanish-checkbox .checkmark {
+  width: 2.3vh;
+  height: 2.3vh;
+  background-color: rgba(0, 174, 255, 0.25);
+  border: 2px solid rgba(0, 217, 255, 0.6);
+  border-radius: 0.5vh;
+  transition: all 0.25s ease;
+  margin-right: 1vh;
+  box-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+
+/* tick */
+.cyanish-checkbox .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 0.7vh;
+  top: 0.3vh;
+  width: 0.7vh;
+  height: 1.3vh;
+  border: solid white;
+  border-width: 0 0.35vh 0.35vh 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.25s ease;
+}
+
+/* checked state */
+.cyanish-checkbox input:checked ~ .checkmark {
+  background-color: rgba(0, 191, 255, 0.6);
+  box-shadow: 0 0 14px rgba(0, 170, 255, 0.8);
+}
+
+.cyanish-checkbox input:checked ~ .checkmark::after {
+  transform: rotate(45deg) scale(1);
+}
+/* hide ugly default input */
+#imgInput {
+  display: none;
+}
+
+/* glowing theme button */
+.img-upload-btn {
+  display: inline-block;
+  padding: 1vh 2.5vh;
+  background: rgba(0,255,255,0.15);
+  border: 2px solid rgba(0,255,255,0.6);
+  border-radius: 1vh;
+  color: #eaf6ff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2vh;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 12px rgba(0,255,255,0.4);
+}
+
+/* hover animation */
+.img-upload-btn:hover {
+  background: rgba(0, 213, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 208, 255, 0.7), 0 0 40px rgba(0, 225, 255, 0.4);
+  transform: scale(1.05);
+}
+.neon-submit {
+  display: block;
+  margin: 2vh auto 0 auto;
+  background: transparent;
+  border: 3px solid #3c00ff;
+  color: #a87aff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3vh;
+  padding: 2vh 6vh;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #4400ff80;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.neon-submit:hover {
+  background: #5500ff20;
+  box-shadow: 0 0 20px #8400ff, 0 0 40px #ff007780;
+  transform: translateY(-2px);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px #8000ff70, 0 0 16px #ff007050;
+    color: #b28cff;
+  }
+  50% {
+    box-shadow: 0 0 18px #8800ff, 0 0 36px #ff007780;
+    color: #ff90ff;
+  }
+}
+.locked-input {
+  pointer-events: none;
+}
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-12px, 2px); }
+  20%  { transform: translate(12px, -2px); }
+  30%  { transform: translate(-10px, 1px); }
+  40%  { transform: translate(10px, -1px); }
+  50%  { transform: translate(-8px, 1px); }
+  60%  { transform: translate(8px, -1px); }
+  70%  { transform: translate(-6px, 0); }
+  80%  { transform: translate(6px, 0); }
+  90%  { transform: translate(-4px, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Blanc</title>
+      <link rel="stylesheet" href="static\style.css">
+      <script src="static\script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"> <!-- Font CLASSY #librebaskerville-->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet"><!-- Font AVERAGE #cinzel-->
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&display=swap" rel="stylesheet"> <!-- Font OLD MONEY #EB Garamond-->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"><!-- Font OLD MONEY #Cormorant Garamond-->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"><!--for numbers -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><!---For "DETERMINANT"-->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist&display=swap" rel="stylesheet">
+    </head>
+    <body>
+      <h1 style="text-align: center; font-family:'Cinzel',sans-serif; font-size: 10vh;margin-top: 0.8vh;margin-bottom: 0.5vh;">PUJOR&nbsp; হুল্লোড়</h1>
+      <h1 style="text-align: center; font-size: 4.5vh; font-family: Rajdhani,sans-serif;margin-top: 0.2vh;">2025</h1>
+      <img src="static\images\sidemain.png" alt="" style="height: 25vh;margin-left:10vh;margin-top: -13vh;  display: block;
+                mask-image: radial-gradient(circle, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+                -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+                mask-repeat: no-repeat;
+                mask-position: center;
+                mask-size: cover;opacity: 0.75;">
+      <img src="static\images\sidemain2.png" alt="" style="height: 25vh;margin-left:175vh;margin-top: -27vh;  display: block;
+          mask-image: radial-gradient(circle, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+          -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+          mask-repeat: no-repeat;
+          mask-position: center;
+          mask-size: cover;opacity: 0.75;">
+      <div class="note-box">
+      NOTE: All details and entries are publicly uploaded. <br>
+      The author does not carry any responsibility for info on this page.
+      </div>
+    <div class="popup" id="popup" style="font-family: 'Rajdhani','Cinzel',sans-serif;">
+      FIND ALL YOUR FAVOURITE PANDELS AND LOCATIONS HERE.<br>
+      THIS PUJO NO HASSLE ON ROUTES AND LOCATIONS, FIND YOUR FAVOURITE PLACES WITH YOUR AUTHENTIC GMAPS LOCATOR.<br>
+      <br> 
+      YOUR VOICE MATTER — ALL THE PLACES ARE PERSONALLY REVIEWED BY INDIVIDUALS. GET ON AND UPLOAD YOURS TOO!!
+    </div>
+    <form method="POST">
+    <h2 style="font-family: 'Rajdhani',sans-serif;font-size: 1.8vh;margin-left: 51vh;">Mainly covers big pandels from kolkata city only:</h2>
+<div class="zone-buttons">
+  <button type="submit" class="zone-btn {% if selected_docx=='north.docx' %}active{% endif %}" name="file" value="north.docx">North Kolkata</button>
+  <button type="submit" class="zone-btn {% if selected_docx=='south.docx' %}active{% endif %}" name="file" value="south.docx">South Kolkata</button>
+  <button type="submit" class="zone-btn {% if selected_docx=='central.docx' %}active{% endif %}" name="file" value="central.docx">Central Kolkata</button>
+  <button type="submit" class="zone-btn {% if selected_docx=='greater.docx' %}active{% endif %}" name="file" value="greater.docx">Greater Kolkata</button>
+</div>
+
+    </form> 
+<div style="display: flex; justify-content: center; width: 100%;">
+  <div style="width: 51%; height: 95vh; overflow: hidden;margin-top: 6vh;">
+    {% if selected_file %}
+    <iframe 
+      src="{{ selected_file }}#toolbar=0&navpanes=0&scrollbar=0" 
+      class="pdf-frame" 
+      style="width:100%; height:100%; border:none; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+    </iframe>
+    {% endif %}
+  </div>
+</div>
+<h2 style="font-family: 'Rajdhani',sans-serif;font-size: 3vh;margin-left: 40vh;">Thank you for visiting our site....</h2>
+<h2 style="font-family: 'Rajdhani',sans-serif;font-size: 3.6vh;margin-left: 10vh;margin-top: 5vh;">Help us expand our library  with your valuable contribution&nbsp;:</h2>
+<h2 style="font-family: 'Rajdhani',sans-serif;font-size: 2.5vh;margin-left: 30.5vh;color: azure;opacity: 0.3;margin-top: -3.6vh;">It just takes a few moments...</h2>
+<table style="margin-left: 58vh;margin-top: 6vh;">
+<tr>
+<td><h2 class="rainbow-text" style="font-family: 'Rajdhani',sans-serif;font-size: 3vh;">Enter Your Authentic name&nbsp;: </h2></td>
+<form method="POST"><td><div class="rainbow-wrap" style="margin-left: 4vh;"><input type="text" name="username" class="rainbow-input" placeholder="{{username}}"></div></td></form>
+</tr>
+</table>
+{% if username=="      Please use your real name-" %}
+<h2 style="font-family: 'Rajdhani',sans-serif;font-size: 2.5vh;margin-left: 73.5vh;color: azure;opacity: 0.3;margin-top: -1;">Click "ENTER" your to your name to add details-</h2>
+{% endif %}
+<div style="  display: flex;justify-content: center; ">
+{% if username!="      Please use your real name-" %}
+<a href="{{ url_for('add') }}">
+<button class="add-btn">
+  <img src="static\images\addbtn.png" alt="Add Details">
+</button></a>
+{% endif %}
+<h2 style="font-family: 'Rajdhani',sans-serif;font-size: 3vh;margin-left: 3.5vh;margin-top: 6.5vh;">Add details</h2>
+</div>
+    </body>
+</html>
